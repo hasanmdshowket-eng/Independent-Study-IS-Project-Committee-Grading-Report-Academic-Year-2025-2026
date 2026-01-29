@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IS Committee Grading Report | Grade 8 SMBP</title>
+    
+    <!-- Tailwind CSS for Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for Visuals -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Times New Roman"', 'Times', 'serif'],
+                    },
+                    colors: {
+                        'smbp-blue': '#1B315E',
+                        'smbp-gold': '#C5A059',
+                        'smbp-red': '#8B0000',
+                        'smbp-light': '#F4F4F9',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #F0F2F5;
+            color: #333;
+        }
+        .paper-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-top: 4px solid #1B315E;
+        }
+        .rank-badge-1 { background: linear-gradient(135deg, #FFD700, #FDB931); color: #000; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .rank-badge-2 { background: linear-gradient(135deg, #E0E0E0, #BDBDBD); color: #000; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .rank-badge-3 { background: linear-gradient(135deg, #CD7F32, #A0522D); color: #fff; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .rank-badge-other { background: #1B315E; color: #fff; }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: bold;
+        }
+        
+        .score-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #C5A059;
+        }
+
+        /* Table Styling */
+        .academic-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .academic-table th {
+            background-color: #1B315E;
+            color: white;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            padding: 12px;
+            text-align: left;
+        }
+        .academic-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        .academic-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        .academic-table tr:hover {
+            background-color: #f0f4f8;
+        }
+
+        .alert-box {
+            background-color: #FEF2F2;
+            border-left: 4px solid #DC2626;
+            color: #991B1B;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-10 font-serif">
+
+    <!-- Header Section -->
+    <header class="max-w-7xl mx-auto mb-10 text-center border-b-2 border-smbp-gold pb-6">
+        <h2 class="text-smbp-gold text-lg tracking-widest uppercase mb-2">Chalermkwansatree School | Grade 8 SMBP</h2>
+        <h1 class="text-4xl md:text-5xl text-smbp-blue font-bold mb-3">Independent Study (IS) Project</h1>
+        <h3 class="text-2xl text-gray-600 italic">Committee Grading Report — Academic Year 2025–2026</h3>
+        <p class="text-gray-500 mt-2">Date: 29 January 2026</p>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- LEFT COLUMN: Summary & Charts (Span 12 on mobile, 8 on desktop) -->
+        <main class="lg:col-span-8 space-y-8">
+            
+            <!-- 1. Executive Summary -->
+            <section class="paper-card p-6 rounded-lg relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <i class="fas fa-file-signature text-9xl"></i>
+                </div>
+                <h2 class="text-2xl text-smbp-blue mb-4 border-b border-gray-200 pb-2">1. Executive Summary</h2>
+                <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                    This report summarizes the grading outcomes for six Grade 8 Independent Study (IS) projects using the 100-mark rubric. 
+                    Scores represent a synthesis of component evaluations (Poster, Brochure, PPT, Video, Science Report, and Viva Voce). 
+                    Key compliance notes, such as missing submissions and time-limit breaches, are documented below.
+                </p>
+                
+                <!-- Chart: Overall Scores -->
+                <div class="mt-8 bg-white p-4 rounded border border-gray-200">
+                    <h3 class="text-center font-bold mb-2">Overall Scores by Group</h3>
+                    <canvas id="overallChart" height="120"></canvas>
+                </div>
+            </section>
+
+            <!-- 2. Rubric Breakdown -->
+            <section class="paper-card p-6 rounded-lg">
+                <h2 class="text-2xl text-smbp-blue mb-4 border-b border-gray-200 pb-2">2. Rubric & Score Distribution</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-gray-600 mb-2">Rubric Components</h4>
+                        <table class="academic-table text-sm">
+                            <thead>
+                                <tr><th>Component</th><th class="text-right">Max Marks</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Poster</td><td class="text-right">8</td></tr>
+                                <tr><td>Brochure</td><td class="text-right">17</td></tr>
+                                <tr><td>PPT (Presentation)</td><td class="text-right">17</td></tr>
+                                <tr><td>Video</td><td class="text-right">8</td></tr>
+                                <tr><td>Data & Integrity (Viva)</td><td class="text-right">17</td></tr>
+                                <tr><td>Q&A (Viva)</td><td class="text-right">17</td></tr>
+                                <tr><td>Science Report</td><td class="text-right">16</td></tr>
+                                <tr class="font-bold bg-gray-200"><td >TOTAL</td><td class="text-right">100</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-600 mb-2">Scoring Principles</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-gray-700 text-sm">
+                            <li><strong>Evidence-based:</strong> Marks reflect submitted artifacts.</li>
+                            <li><strong>Compliance:</strong> Missing submissions = 0. Time breaches penalize specific criteria.</li>
+                            <li><strong>Calculations:</strong> Recorded at sub-criterion level.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chart: Composition -->
+                <div class="mt-8 bg-white p-4 rounded border border-gray-200">
+                    <h3 class="text-center font-bold mb-2">Score Composition Breakdown</h3>
+                    <canvas id="compositionChart" height="150"></canvas>
+                </div>
+            </section>
+
+            <!-- 3. Group Details (The Heavy Content) -->
+            <section class="space-y-6">
+                <h2 class="text-3xl text-smbp-blue font-bold border-b-2 border-smbp-gold pb-2 mb-6">5. Group Evaluation Details</h2>
+
+                <!-- Group 1: Ishi -->
+                <div class="paper-card p-6 rounded-lg relative">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="rank-badge-1 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl">1</span>
+                                <h3 class="text-2xl font-bold text-smbp-blue">Group Ishi</h3>
+                            </div>
+                            <p class="text-gray-600 italic mt-1">Plant-Based Egg Formulation: Nutrition & Sustainability</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-4xl font-bold text-smbp-blue">90<span class="text-xl text-gray-400">/100</span></span>
+                            <span class="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-bold uppercase tracking-wide border border-green-200">Excellent</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Data & Integrity</div>
+                            <div class="font-bold text-lg">17/17 <i class="fas fa-check-circle text-green-500 text-sm"></i></div>
+                        </div>
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Science Report</div>
+                            <div class="font-bold text-lg">16/16</div>
+                        </div>
+                        <div class="score-box p-3 rounded" style="border-left-color: #DC2626;">
+                            <div class="text-xs text-gray-500 uppercase">Video</div>
+                            <div class="font-bold text-lg">6/8</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-smbp-blue font-bold border-b border-gray-200 mb-2"><i class="fas fa-thumbs-up mr-2"></i>Strengths</h5>
+                            <p class="text-sm text-gray-700">Highest overall performance. Strong experimental design and complete evidence trail. Excellent verified lab results.</p>
+                        </div>
+                        <div>
+                            <h5 class="text-smbp-red font-bold border-b border-gray-200 mb-2"><i class="fas fa-exclamation-circle mr-2"></i>Priorities</h5>
+                            <p class="text-sm text-gray-700">Improve video narration pacing. Reduce background music volume; ensure all speakers are clearly audible.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2: Panya -->
+                <div class="paper-card p-6 rounded-lg relative">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="rank-badge-2 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl">2</span>
+                                <h3 class="text-2xl font-bold text-smbp-blue">Group Panya</h3>
+                            </div>
+                            <p class="text-gray-600 italic mt-1">Riceberry Edible Spoon: Sustainable Cutlery</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-4xl font-bold text-smbp-blue">81<span class="text-xl text-gray-400">/100</span></span>
+                            <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wide border border-blue-200">Distinction</span>
+                        </div>
+                    </div>
+
+                    <div class="alert-box p-3 rounded mb-4 flex items-start gap-3">
+                        <i class="fas fa-ban mt-1"></i>
+                        <div class="text-sm">
+                            <strong>Critical Compliance Issue:</strong> Video clip not submitted. Score is 0/8.
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">PPT Presentation</div>
+                            <div class="font-bold text-lg">16/17</div>
+                        </div>
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Brochure</div>
+                            <div class="font-bold text-lg">15/17</div>
+                        </div>
+                        <div class="score-box p-3 rounded bg-red-50 border-red-300 border-l-red-600">
+                            <div class="text-xs text-gray-500 uppercase">Video</div>
+                            <div class="font-bold text-lg text-red-700">0/8</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-smbp-blue font-bold border-b border-gray-200 mb-2"><i class="fas fa-thumbs-up mr-2"></i>Strengths</h5>
+                            <p class="text-sm text-gray-700">Strong innovation showcase. Excellent product testing evidence in PPT and Brochure.</p>
+                        </div>
+                        <div>
+                            <h5 class="text-smbp-red font-bold border-b border-gray-200 mb-2"><i class="fas fa-exclamation-circle mr-2"></i>Priorities</h5>
+                            <p class="text-sm text-gray-700">Submit video clip immediately if late submission is allowed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 3: Torseng -->
+                <div class="paper-card p-6 rounded-lg relative">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="rank-badge-3 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl">3</span>
+                                <h3 class="text-2xl font-bold text-smbp-blue">Group Torseng</h3>
+                            </div>
+                            <p class="text-gray-600 italic mt-1">"Wake and Drink": Innovative Breakfast Replacement</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-4xl font-bold text-smbp-blue">78<span class="text-xl text-gray-400">/100</span></span>
+                            <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wide border border-blue-200">Distinction</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="score-box p-3 rounded border-l-green-600">
+                            <div class="text-xs text-gray-500 uppercase">Brochure</div>
+                            <div class="font-bold text-lg">17/17 <span class="text-xs font-normal text-green-600">(Best in Class)</span></div>
+                        </div>
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Q&A</div>
+                            <div class="font-bold text-lg">14/17</div>
+                        </div>
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Science Report</div>
+                            <div class="font-bold text-lg">11/16</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-smbp-blue font-bold border-b border-gray-200 mb-2"><i class="fas fa-thumbs-up mr-2"></i>Strengths</h5>
+                            <p class="text-sm text-gray-700">Best brochure score. Strong public-service framing and balanced research narrative.</p>
+                        </div>
+                        <div>
+                            <h5 class="text-smbp-red font-bold border-b border-gray-200 mb-2"><i class="fas fa-exclamation-circle mr-2"></i>Priorities</h5>
+                            <p class="text-sm text-gray-700">Reduce background music tempo (too fast). Improve audio clarity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Group 4: Pangkhwan -->
+                 <div class="paper-card p-6 rounded-lg relative">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="rank-badge-other w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">4</span>
+                                <h3 class="text-2xl font-bold text-smbp-blue">Group Pangkhwan</h3>
+                            </div>
+                            <p class="text-gray-600 italic mt-1">Jelly Natural Fruit Coating</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-4xl font-bold text-smbp-blue">73<span class="text-xl text-gray-400">/100</span></span>
+                            <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wide border border-blue-200">Distinction</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Brochure</div>
+                            <div class="font-bold text-lg">15/17</div>
+                        </div>
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Q&A</div>
+                            <div class="font-bold text-lg">14/17</div>
+                        </div>
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">PPT</div>
+                            <div class="font-bold text-lg">11/17</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-smbp-blue font-bold border-b border-gray-200 mb-2"><i class="fas fa-thumbs-up mr-2"></i>Strengths</h5>
+                            <p class="text-sm text-gray-700">Strong sustainability framing. Clear preservation logic.</p>
+                        </div>
+                        <div>
+                            <h5 class="text-smbp-red font-bold border-b border-gray-200 mb-2"><i class="fas fa-exclamation-circle mr-2"></i>Priorities</h5>
+                            <p class="text-sm text-gray-700">Video is product-only; add data overlays. Increase statistical reporting rigor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 5: Kaotang -->
+                <div class="paper-card p-6 rounded-lg relative">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="rank-badge-other w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">5</span>
+                                <h3 class="text-2xl font-bold text-smbp-blue">Group Kaotang</h3>
+                            </div>
+                            <p class="text-gray-600 italic mt-1">Proxivibe Smart Glasses (Assistive Tech)</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-4xl font-bold text-smbp-blue">61<span class="text-xl text-gray-400">/100</span></span>
+                            <span class="inline-block px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-bold uppercase tracking-wide border border-yellow-200">Good</span>
+                        </div>
+                    </div>
+
+                    <div class="alert-box p-3 rounded mb-4 flex items-start gap-3">
+                        <i class="fas fa-clock mt-1"></i>
+                        <div class="text-sm">
+                            <strong>Time Limit Breach:</strong> Video is 5:18 (Max 5:00). Time criterion scored 0/1.
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Brochure</div>
+                            <div class="font-bold text-lg">13/17</div>
+                        </div>
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Q&A</div>
+                            <div class="font-bold text-lg">10/17</div>
+                        </div>
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Report</div>
+                            <div class="font-bold text-lg">7/16</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-smbp-blue font-bold border-b border-gray-200 mb-2"><i class="fas fa-thumbs-up mr-2"></i>Strengths</h5>
+                            <p class="text-sm text-gray-700">Practical low-cost engineering. Strong audio/visual quality in video.</p>
+                        </div>
+                        <div>
+                            <h5 class="text-smbp-red font-bold border-b border-gray-200 mb-2"><i class="fas fa-exclamation-circle mr-2"></i>Priorities</h5>
+                            <p class="text-sm text-gray-700">Strictly edit video to ≤5 mins. Improve presentation delivery (avoid monotone).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 6: Gamsai -->
+                <div class="paper-card p-6 rounded-lg relative">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="rank-badge-other w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">6</span>
+                                <h3 class="text-2xl font-bold text-smbp-blue">Group Gamsai</h3>
+                            </div>
+                            <p class="text-gray-600 italic mt-1">Hydrogel Wallet from Banana Peel</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-4xl font-bold text-smbp-blue">55<span class="text-xl text-gray-400">/100</span></span>
+                            <span class="inline-block px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs font-bold uppercase tracking-wide border border-gray-200">Pass</span>
+                        </div>
+                    </div>
+
+                    <div class="alert-box p-3 rounded mb-4 flex items-start gap-3">
+                        <i class="fas fa-file-powerpoint mt-1"></i>
+                        <div class="text-sm">
+                            <strong>Submission Error:</strong> PPT not submitted. Score is 0/17.
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="score-box p-3 rounded border-l-green-600">
+                            <div class="text-xs text-gray-500 uppercase">Video</div>
+                            <div class="font-bold text-lg">7/8 <span class="text-xs font-normal text-green-600">(Best in Class)</span></div>
+                        </div>
+                        <div class="score-box p-3 rounded">
+                            <div class="text-xs text-gray-500 uppercase">Data & Integrity</div>
+                            <div class="font-bold text-lg">13/17</div>
+                        </div>
+                        <div class="score-box p-3 rounded bg-red-50 border-red-300 border-l-red-600">
+                            <div class="text-xs text-gray-500 uppercase">PPT</div>
+                            <div class="font-bold text-lg text-red-700">0/17</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-smbp-blue font-bold border-b border-gray-200 mb-2"><i class="fas fa-thumbs-up mr-2"></i>Strengths</h5>
+                            <p class="text-sm text-gray-700">Strong video performance. Solid experimental narrative.</p>
+                        </div>
+                        <div>
+                            <h5 class="text-smbp-red font-bold border-b border-gray-200 mb-2"><i class="fas fa-exclamation-circle mr-2"></i>Priorities</h5>
+                            <p class="text-sm text-gray-700">Must submit PPT to document innovation. Strengthen brochure design.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- RIGHT COLUMN: Sidebar (Span 12 on mobile, 4 on desktop) -->
+        <aside class="lg:col-span-4 space-y-8">
+            
+            <!-- Overall Ranking Table -->
+            <div class="paper-card rounded-lg overflow-hidden">
+                <div class="bg-smbp-blue text-white p-4">
+                    <h3 class="font-bold text-lg">Results Summary</h3>
+                </div>
+                <table class="academic-table text-sm">
+                    <thead>
+                        <tr>
+                            <th class="w-10">#</th>
+                            <th>Group</th>
+                            <th class="text-right">Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-smbp-gold">1</td>
+                            <td class="font-bold">Group Ishi</td>
+                            <td class="text-right font-bold">90</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-gray-500">2</td>
+                            <td>Group Panya</td>
+                            <td class="text-right">81</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-gray-500">3</td>
+                            <td>Group Torseng</td>
+                            <td class="text-right">78</td>
+                        </tr>
+                        <tr>
+                            <td class="text-gray-400">4</td>
+                            <td>Group Pangkhwan</td>
+                            <td class="text-right">73</td>
+                        </tr>
+                        <tr>
+                            <td class="text-gray-400">5</td>
+                            <td>Group Kaotang</td>
+                            <td class="text-right">61</td>
+                        </tr>
+                        <tr>
+                            <td class="text-gray-400">6</td>
+                            <td>Group Gamsai</td>
+                            <td class="text-right">55</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Compliance Alerts Widget -->
+            <div class="paper-card rounded-lg p-5 border-t-red-700">
+                <h3 class="text-smbp-red font-bold mb-4 border-b border-gray-200 pb-2">
+                    <i class="fas fa-bell mr-2"></i>Submission & Compliance
+                </h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex gap-2">
+                        <i class="fas fa-times-circle text-red-500 mt-1"></i>
+                        <span><strong>Group Panya:</strong> Video clip not submitted (0 marks).</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <i class="fas fa-times-circle text-red-500 mt-1"></i>
+                        <span><strong>Group Gamsai:</strong> PPT not submitted (0 marks).</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <i class="fas fa-exclamation-triangle text-orange-500 mt-1"></i>
+                        <span><strong>Group Kaotang:</strong> Video exceeds time limit (5:18).</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Viva Voce Chart -->
+            <div class="paper-card rounded-lg p-4">
+                <h3 class="font-bold text-smbp-blue mb-2 text-center">Viva Voce: Data vs Q&A</h3>
+                <canvas id="vivaChart" height="250"></canvas>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="text-xs text-gray-500 text-center leading-relaxed">
+                <p>Generated for Committee Review</p>
+                <p>Academic Year 2025-2026</p>
+                <p>SMBP Program</p>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- Chart.js Logic -->
+    <script>
+        // Common Options for Academic Look
+        const commonOptions = {
+            responsive: true,
+            plugins: {
+                legend: { labels: { font: { family: "'Times New Roman', serif" } } },
+                tooltip: { titleFont: { family: "'Times New Roman', serif" }, bodyFont: { family: "'Times New Roman', serif" } }
+            },
+            scales: {
+                x: { ticks: { font: { family: "'Times New Roman', serif" } } },
+                y: { ticks: { font: { family: "'Times New Roman', serif" } } }
+            }
+        };
+
+        // 1. Overall Scores Bar Chart
+        const ctxOverall = document.getElementById('overallChart').getContext('2d');
+        new Chart(ctxOverall, {
+            type: 'bar',
+            data: {
+                labels: ['Ishi', 'Panya', 'Torseng', 'Pangkhwan', 'Kaotang', 'Gamsai'],
+                datasets: [{
+                    label: 'Total Score (100)',
+                    data: [90, 81, 78, 73, 61, 55],
+                    backgroundColor: [
+                        '#1B315E', '#2B4B85', '#3C64AB', '#4D7DD2', '#5E96F8', '#86B0FF'
+                    ],
+                    borderColor: '#1B315E',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...commonOptions,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, max: 100 } }
+            }
+        });
+
+        // 2. Score Composition Stacked Bar
+        const ctxComp = document.getElementById('compositionChart').getContext('2d');
+        new Chart(ctxComp, {
+            type: 'bar',
+            data: {
+                labels: ['Ishi', 'Panya', 'Torseng', 'Pangkhwan', 'Kaotang', 'Gamsai'],
+                datasets: [
+                    { label: 'Poster (8)', data: [8, 7, 6, 7, 7, 5], backgroundColor: '#1B315E' },
+                    { label: 'Brochure (17)', data: [14, 15, 17, 15, 13, 9], backgroundColor: '#C5A059' },
+                    { label: 'PPT (17)', data: [15, 16, 12, 11, 9, 0], backgroundColor: '#2E8B57' }, // SeaGreen
+                    { label: 'Video (8)', data: [6, 0, 5, 5, 5, 7], backgroundColor: '#CD5C5C' }, // IndianRed
+                    { label: 'Data & Integrity (17)', data: [17, 15, 13, 11, 10, 13], backgroundColor: '#5F9EA0' }, // CadetBlue
+                    { label: 'Q&A (17)', data: [14, 14, 14, 14, 10, 10], backgroundColor: '#A97198' }, 
+                    { label: 'Sci Report (16)', data: [16, 14, 11, 10, 7, 11], backgroundColor: '#FF9999' }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, max: 100 } }
+            }
+        });
+
+        // 3. Viva Voce Grouped Bar
+        const ctxViva = document.getElementById('vivaChart').getContext('2d');
+        new Chart(ctxViva, {
+            type: 'bar',
+            data: {
+                labels: ['Ishi', 'Panya', 'Torseng', 'Pangkhwan', 'Kaotang', 'Gamsai'],
+                datasets: [
+                    { label: 'Data & Integrity', data: [17, 15, 13, 11, 10, 13], backgroundColor: '#2E8B57' },
+                    { label: 'Q&A', data: [14, 14, 14, 14, 10, 10], backgroundColor: '#DC143C' }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                indexAxis: 'y', // Horizontal bars for the sidebar
+                scales: { x: { beginAtZero: true, max: 17 } }
+            }
+        });
+    </script>
+</body>
+</html>
